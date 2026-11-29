@@ -39,7 +39,7 @@ All placeholder tables and the full %math() reference. Value formats (item, loca
 
 > **Always read variable values via the %var family.** A bare variable name in a text, message or argument slot is plain text, NOT a value reference. The same applies inside %math() — wrap variables in the %var family there too.
 
-> **Game values are values — use them directly.** A `game_value` node of the matching type goes straight into any slot (`location`, `number`, `text`, ...) without storing it in a variable first. Inside %math() (and in texts) reference game values via `%val(<id>)` — IDs use underscores (`%val(event_slot)`, `%val(global_online)`); a selection is passed as the second argument: `%val(<id>, <selection>)`. Verified in-game. E.g. `%math(%val(event_slot) - 8)` as a list index. Store a game value into a variable ONLY when you need it several times or must pass it between distant places.
+> **Game values are values — use them directly.** A `game_value` node of the matching type goes straight into any slot (`location`, `number`, `text`, ...) without storing it in a variable first. Inside %math() (and in texts) reference game values via `%val(<id>)` — IDs use underscores (`%val(event_slot)`, `%val(global_online)`); a selection is passed as the second argument: `%val(<id>, <selection>)`. Verified in-game. E.g. `%math(%val(event_slot) - 8)` as a list index. Store a game value into a variable ONLY when you need it several times or must pass it between distant places. ANY placeholder works in ANY value slot — including `%var()` / `%player%` inside variable names (e.g. a per-player map `sym.cfg.%player%`).
 
 ### Chat shorthand (explanations only!)
 

@@ -10,6 +10,7 @@ Mandatory rules for building JustMc Creative+ JSON modules. Server version: **26
 
 ## Code shortening
 - Shorten code when it doesn't hurt the result: for several entities use a creation action for the first (`select_entity_by_name`) and minimal `select_add_*` for the rest.
+- **Any placeholder works in any value slot** — including `%var()` / `%player%` inside variable names (per-player variables like `sym.cfg.%player%` are valid).
 - **Do not store a game value into a variable when it is used once** — a `game_value` node goes directly into the slot; inside %math() use `%val(<id>)`. A variable is only for repeated use or passing between distant places.
 - Don't put `select_reset` before actions that **create a selection themselves** (`select_last_entity`, `select_entity_by_name`, `select_all_*`) — that's wasted actions.
 
