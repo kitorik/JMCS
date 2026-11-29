@@ -118,7 +118,7 @@ Before answering a user question about JustMc:
 4. If the versions match — proceed as usual.
 
 ## 2.1.1
-Год: SKILL.md slimmed — removed dead example names, duplicated bullets, stale notes, redundant best-practice items; removed the mode system (Сжатый/Полный) — one full-syntax answer style; removed negative "how-not-to" guidance in favor of positive rules (anti-memorization section, anti-patterns section and self-check item 12, Skip column, negative cheatsheet warnings); versions history shortened in SKILL.md (full history stays here and in CHANGELOG.md).
+Год: SKILL.md slimmed — removed dead example names, duplicated bullets, stale notes, redundant best-practice items; removed the mode system (Сжатый/Полный) — one full-syntax answer style; removed negative "how-not-to" guidance in favor of positive rules; versions history shortened in SKILL.md (full history stays here and in CHANGELOG.md); game-value rule clarified — a game_value node goes directly into a matching slot, numeric game values inside %math() via %val(<id>), no intermediate variable for one-time use.
 
 ## 2.1.0
 static data stays inline (no variables for build-time items/locations/texts); slot-filling exception for non-storing player actions; version check — ANY mismatch reported and update requested; Quick ref for all 8 action files (args, fixed parser bug), events and values (with frequency marks); common value literals in the docs map; answer discipline (no quoting reference, batch clarifications, blueprint before JSON); structure skeletons in cheatsheet; flat JAI.md build for models that cannot read zip; handler notes from community examples; anti-bias rule — never default the start method to item interaction; removed unidok link, dead example refs, obsolete intents.md. FULL RESYNC of all 10 reference docs with the updated official assets (2026-11 format), rebuilt quick refs, real JSON handler example, JSON-validity self-check item, anti-patterns section.
@@ -183,6 +183,7 @@ Mandatory rules for building JustMc Creative+ JSON modules. Server version: **26
 
 ## Code shortening
 - Shorten code when it doesn't hurt the result: for several entities use a creation action for the first (`select_entity_by_name`) and minimal `select_add_*` for the rest.
+- **Do not store a game value into a variable when it is used once** — a `game_value` node goes directly into the slot; inside %math() use `%val(<id>)`. A variable is only for repeated use or passing between distant places.
 - Don't put `select_reset` before actions that **create a selection themselves** (`select_last_entity`, `select_entity_by_name`, `select_all_*`) — that's wasted actions.
 
 ## Display entities
@@ -233,10 +234,10 @@ A **line** is one linear code flow (line-scope), without function branches.
 
 ## Placeholder syntax
 - Variable functions take **no closing percent**: `%var(name)`, `%var_local(name)`, `%var_save(name)`, `%var_line(name)`, `%length(name)`, `%length_local(name)`, `%length_save(name)`, `%length_line(name)`, `%index(list, i)`, `%index_local(list, i)`, `%index_save(...)`, `%index_line(...)`, `%entry(dict, key)`, `%entry_local(...)`, `%entry_save(...)`, `%entry_line(...)`, `%val(id)`.
-- **Inside `%math()` any placeholder, text and numbers are allowed**, in any combination.
+- **Inside `%math()` any placeholder, text and numbers are allowed**, in any combination. Numeric game values are referenced inside %math() via `%val(<id>)` — no intermediate variable needed for a one-time use.
 - **Always read a variable's value through the `%var` family** — `%var(name)` (game), `%var_local(name)`, `%var_line(name)`, `%var_save(name)`. Writing just the bare variable name in a text, message or argument slot is NOT a reference — it is plain text. The same applies inside `%math()` — wrap variables in the `%var` family there too.
 - **Inside `%math()` the syntax is the same as without it** — wrap variables in `%var()` / `%var_local()` / `%var_line()` / `%var_save()`: `%math(%var_line(a) + %var_local(b))`. Bare names are NOT valid inside `%math()`. There is **no `%var_game()`** — game scope is the bare `%var()`.
-- **Outside `%math()`, numeric slots accept nothing but numbers.** No `%` placeholders in number slots — pass variables as `variable` type values, computations via `%math()`.
+- **Numeric slots accept numbers, `variable` values and numeric `game_value` nodes directly** — e.g. `event_slot` can feed a numeric slot as-is. What is banned: `%` placeholders in number slots; computations go via `%math()`.
 - A numeric slot using `%math()` consists **only** of the `%math(...)`: no text or numbers before/after it. `1 + %math(a)` or `%math(a) * 2` in one slot is invalid — move everything inside: `%math(1 + a)`, `%math(a * 2)`.
 - Without `%math()` a numeric slot accepts **numbers only** (e.g. `2.5`, `-3`).
 - `%math(...)` also has **no closing percent**: `%math(a + 1)`, not `%math(a + 1)%`.
@@ -494,6 +495,8 @@ All placeholder tables and the full %math() reference. Value formats (item, loca
 > Scope suffixes: every variable function (`%var`, `%length`, `%index`, `%entry`) exists in all 4 scopes: game (bare, e.g. `%var(name)`), local (`%var_local(name)`), save (`%var_save(name)`), line (`%var_line(name)`) — likewise `%length_*`, `%index_*`, `%entry_*`.
 
 > **Always read variable values via the %var family.** A bare variable name in a text, message or argument slot is plain text, NOT a value reference. The same applies inside %math() — wrap variables in the %var family there too.
+
+> **Game values are values — use them directly.** A `game_value` node of the matching type goes straight into any slot (`location`, `number`, `text`, ...) without storing it in a variable first. Inside %math() (and in texts) reference numeric game values via `%val(<id>)` — e.g. `%math(%val(event_slot) - 8)` as a list index. Store a game value into a variable ONLY when you need it several times or must pass it between distant places.
 
 ### Chat shorthand (explanations only!)
 
