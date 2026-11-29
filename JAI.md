@@ -118,7 +118,7 @@ Before answering a user question about JustMc:
 4. If the versions match — proceed as usual.
 
 ## 2.1.1
-Год: SKILL.md slimmed — removed dead example names, duplicated bullets, stale notes, redundant best-practice items; removed the mode system (Сжатый/Полный) — one full-syntax answer style; removed negative "how-not-to" guidance in favor of positive rules; versions history shortened in SKILL.md (full history stays here and in CHANGELOG.md); game-value rule clarified — a game_value node goes directly into a matching slot, game values inside %math() and texts via %val(<id>) (underscore IDs; selection as second argument: %val(id, selection)) — verified by the user in-game; no intermediate variable for one-time use.
+Год: SKILL.md slimmed — removed dead example names, duplicated bullets, stale notes, redundant best-practice items; removed the mode system (Сжатый/Полный) — one full-syntax answer style; removed negative "how-not-to" guidance in favor of positive rules; versions history shortened in SKILL.md (full history stays here and in CHANGELOG.md); game-value rule clarified — a game_value node goes directly into a matching slot, game values inside %math() and texts via %val(<id>) (underscore IDs; selection as second argument: %val(id, selection)) — verified by the user in-game; no intermediate variable for one-time use. Any placeholder works in any value slot, including %var()/%player% inside variable names.
 
 ## 2.1.0
 static data stays inline (no variables for build-time items/locations/texts); slot-filling exception for non-storing player actions; version check — ANY mismatch reported and update requested; Quick ref for all 8 action files (args, fixed parser bug), events and values (with frequency marks); common value literals in the docs map; answer discipline (no quoting reference, batch clarifications, blueprint before JSON); structure skeletons in cheatsheet; flat JAI.md build for models that cannot read zip; handler notes from community examples; anti-bias rule — never default the start method to item interaction; removed unidok link, dead example refs, obsolete intents.md. FULL RESYNC of all 10 reference docs with the updated official assets (2026-11 format), rebuilt quick refs, real JSON handler example, JSON-validity self-check item, anti-patterns section.
@@ -183,6 +183,7 @@ Mandatory rules for building JustMc Creative+ JSON modules. Server version: **26
 
 ## Code shortening
 - Shorten code when it doesn't hurt the result: for several entities use a creation action for the first (`select_entity_by_name`) and minimal `select_add_*` for the rest.
+- **Any placeholder works in any value slot** — including `%var()` / `%player%` inside variable names (per-player variables like `sym.cfg.%player%` are valid).
 - **Do not store a game value into a variable when it is used once** — a `game_value` node goes directly into the slot; inside %math() use `%val(<id>)`. A variable is only for repeated use or passing between distant places.
 - Don't put `select_reset` before actions that **create a selection themselves** (`select_last_entity`, `select_entity_by_name`, `select_all_*`) — that's wasted actions.
 
@@ -497,7 +498,7 @@ All placeholder tables and the full %math() reference. Value formats (item, loca
 
 > **Always read variable values via the %var family.** A bare variable name in a text, message or argument slot is plain text, NOT a value reference. The same applies inside %math() — wrap variables in the %var family there too.
 
-> **Game values are values — use them directly.** A `game_value` node of the matching type goes straight into any slot (`location`, `number`, `text`, ...) without storing it in a variable first. Inside %math() (and in texts) reference game values via `%val(<id>)` — IDs use underscores (`%val(event_slot)`, `%val(global_online)`); a selection is passed as the second argument: `%val(<id>, <selection>)`. Verified in-game. E.g. `%math(%val(event_slot) - 8)` as a list index. Store a game value into a variable ONLY when you need it several times or must pass it between distant places.
+> **Game values are values — use them directly.** A `game_value` node of the matching type goes straight into any slot (`location`, `number`, `text`, ...) without storing it in a variable first. Inside %math() (and in texts) reference game values via `%val(<id>)` — IDs use underscores (`%val(event_slot)`, `%val(global_online)`); a selection is passed as the second argument: `%val(<id>, <selection>)`. Verified in-game. E.g. `%math(%val(event_slot) - 8)` as a list index. Store a game value into a variable ONLY when you need it several times or must pass it between distant places. ANY placeholder works in ANY value slot — including `%var()` / `%player%` inside variable names (e.g. a per-player map `sym.cfg.%player%`).
 
 ### Chat shorthand (explanations only!)
 
