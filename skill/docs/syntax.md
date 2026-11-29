@@ -32,13 +32,14 @@ All placeholder tables and the full %math() reference. Value formats (item, loca
 | `%length(name)` | Length of list/map `name` |
 | `%index(list, index)` | Value from list `list` at index `index` |
 | `%entry(dict, key)` | Value from map `dict` by key `key` |
-| `%val(id)` | Game value with ID `id` |
+| `%val(id)` | Game value with ID `id` (IDs use underscores, e.g. `%val(event_slot)`) |
+| `%val(id, selection)` | Game value with an explicit selection, e.g. `%val(location, default)` |
 
 > Scope suffixes: every variable function (`%var`, `%length`, `%index`, `%entry`) exists in all 4 scopes: game (bare, e.g. `%var(name)`), local (`%var_local(name)`), save (`%var_save(name)`), line (`%var_line(name)`) — likewise `%length_*`, `%index_*`, `%entry_*`.
 
 > **Always read variable values via the %var family.** A bare variable name in a text, message or argument slot is plain text, NOT a value reference. The same applies inside %math() — wrap variables in the %var family there too.
 
-> **Game values are values — use them directly.** A `game_value` node of the matching type goes straight into any slot (`location`, `number`, `text`, ...) without storing it in a variable first. Inside %math() (and in texts) reference numeric game values via `%val(<id>)` — e.g. `%math(%val(event_slot) - 8)` as a list index. Store a game value into a variable ONLY when you need it several times or must pass it between distant places.
+> **Game values are values — use them directly.** A `game_value` node of the matching type goes straight into any slot (`location`, `number`, `text`, ...) without storing it in a variable first. Inside %math() (and in texts) reference game values via `%val(<id>)` — IDs use underscores (`%val(event_slot)`, `%val(global_online)`); a selection is passed as the second argument: `%val(<id>, <selection>)`. Verified in-game. E.g. `%math(%val(event_slot) - 8)` as a list index. Store a game value into a variable ONLY when you need it several times or must pass it between distant places.
 
 ### Chat shorthand (explanations only!)
 
