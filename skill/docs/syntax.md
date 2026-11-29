@@ -38,6 +38,8 @@ All placeholder tables and the full %math() reference. Value formats (item, loca
 
 > **Always read variable values via the %var family.** A bare variable name in a text, message or argument slot is plain text, NOT a value reference. The same applies inside %math() — wrap variables in the %var family there too.
 
+> **Game values are values — use them directly.** A `game_value` node of the matching type goes straight into any slot (`location`, `number`, `text`, ...) without storing it in a variable first. Inside %math() (and in texts) reference numeric game values via `%val(<id>)` — e.g. `%math(%val(event_slot) - 8)` as a list index. Store a game value into a variable ONLY when you need it several times or must pass it between distant places.
+
 ### Chat shorthand (explanations only!)
 
 > Shorthand is for chat explanations and code sketches ONLY (mode "Compressed"). The final JSON module must always use the FULL official syntax.

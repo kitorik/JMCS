@@ -10,6 +10,7 @@ Mandatory rules for building JustMc Creative+ JSON modules. Server version: **26
 
 ## Code shortening
 - Shorten code when it doesn't hurt the result: for several entities use a creation action for the first (`select_entity_by_name`) and minimal `select_add_*` for the rest.
+- **Do not store a game value into a variable when it is used once** — a `game_value` node goes directly into the slot; inside %math() use `%val(<id>)`. A variable is only for repeated use or passing between distant places.
 - Don't put `select_reset` before actions that **create a selection themselves** (`select_last_entity`, `select_entity_by_name`, `select_all_*`) — that's wasted actions.
 
 ## Display entities
@@ -60,10 +61,10 @@ A **line** is one linear code flow (line-scope), without function branches.
 
 ## Placeholder syntax
 - Variable functions take **no closing percent**: `%var(name)`, `%var_local(name)`, `%var_save(name)`, `%var_line(name)`, `%length(name)`, `%length_local(name)`, `%length_save(name)`, `%length_line(name)`, `%index(list, i)`, `%index_local(list, i)`, `%index_save(...)`, `%index_line(...)`, `%entry(dict, key)`, `%entry_local(...)`, `%entry_save(...)`, `%entry_line(...)`, `%val(id)`.
-- **Inside `%math()` any placeholder, text and numbers are allowed**, in any combination.
+- **Inside `%math()` any placeholder, text and numbers are allowed**, in any combination. Numeric game values are referenced inside %math() via `%val(<id>)` — no intermediate variable needed for a one-time use.
 - **Always read a variable's value through the `%var` family** — `%var(name)` (game), `%var_local(name)`, `%var_line(name)`, `%var_save(name)`. Writing just the bare variable name in a text, message or argument slot is NOT a reference — it is plain text. The same applies inside `%math()` — wrap variables in the `%var` family there too.
 - **Inside `%math()` the syntax is the same as without it** — wrap variables in `%var()` / `%var_local()` / `%var_line()` / `%var_save()`: `%math(%var_line(a) + %var_local(b))`. Bare names are NOT valid inside `%math()`. There is **no `%var_game()`** — game scope is the bare `%var()`.
-- **Outside `%math()`, numeric slots accept nothing but numbers.** No `%` placeholders in number slots — pass variables as `variable` type values, computations via `%math()`.
+- **Numeric slots accept numbers, `variable` values and numeric `game_value` nodes directly** — e.g. `event_slot` can feed a numeric slot as-is. What is banned: `%` placeholders in number slots; computations go via `%math()`.
 - A numeric slot using `%math()` consists **only** of the `%math(...)`: no text or numbers before/after it. `1 + %math(a)` or `%math(a) * 2` in one slot is invalid — move everything inside: `%math(1 + a)`, `%math(a * 2)`.
 - Without `%math()` a numeric slot accepts **numbers only** (e.g. `2.5`, `-3`).
 - `%math(...)` also has **no closing percent**: `%math(a + 1)`, not `%math(a + 1)%`.
