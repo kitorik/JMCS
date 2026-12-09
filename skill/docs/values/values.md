@@ -1,5 +1,5 @@
 # Game values
-> Source: official JustMc assets (documentation/ru_RU) — updated 2026-11. Icon column references the original repo icons — ignore the links.
+> Source: official JustMc assets (documentation/ru_RU) — updated 2026-12. Icon column references the original repo icons — ignore the links.
 
 | Icon | ID | Name | Description | Category | Return type | Works with | Additional info | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -120,7 +120,7 @@
 | ![event_old_equipments](../../icons/game_values/event_old_equipments.png) | event_old_equipments | Прошлая экипировка события | Получает прошлую экипировку события. | Событие | map<text, item> | Событием "Игрок меняет экипировку"<br/>Событием "Сущность меняет экипировку" |  |  |
 | ![event_old_item](../../icons/game_values/event_old_item.png) | event_old_item | Старый предмет события | Получает старый предмет в событии. | Событие | item | Событием "Слот инвентаря игрока обновляется" |  |  |
 | ![event_old_vault_state](../../icons/game_values/event_old_vault_state.png) | event_old_vault_state | Прошлое состояние сокровищницы | Получает прошлое состояние сокровищницы. | Событие | text | Событием "Сокровищница меняет состояние"<br/>Событием "Игрок меняет состояние сокровищницы" |  |  |
-| ![event_power](../../icons/game_values/event_power.png) | event_power | Процент силы выполнения | Получает процент силы выполнения (натяжения лука, прыжка на коне) события. | Событие | number | Событием "Игрок стреляет"<br/>Событием "Игрок прыгает на лошади" |  |  |
+| ![event_power](../../icons/game_values/event_power.png) | event_power | Процент силы выполнения | Получает процент силы выполнения (натяжения лука, прыжка на коне) события. | Событие | number | Событием "Игрок стреляет"<br/>Событием "Игрок прыгает на лошади"<br/>creative_plus.game_value.event_power.work_with.lunge_event |  |  |
 | ![event_projectile_item](../../icons/game_values/event_projectile_item.png) | event_projectile_item | Предмет снаряда события | Получает предмет снаряда события. | Событие | item | Событием "Игрок стреляет" |  |  |
 | ![event_query_info](../../icons/game_values/event_query_info.png) | event_query_info | Отладочная информация | Получает отладочную информацию целевого блока или сущности. | Событие | text | Событием "Игрок получает информацию о блоке"<br/>Событием "Игрок получает информацию о сущности" |  |  |
 | ![event_replaced_block](../../icons/game_values/event_replaced_block.png) | event_replaced_block | Заменённый блок | Получает ID заменённого блока события. | Событие | text | Событием "Игрок ставит блок" |  |  |
